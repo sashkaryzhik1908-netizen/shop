@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ category.name }}
+{% endblock title %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{% url 'catalog:index' %}" class="text-dark">
+                    Главная
+                </a>
+            </li>
+
+            <li class="breadcrumb-item">
+                <a href="#" class="text-dark">Каталог</a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ category.name }}
+            </li>
+        </ol>
+    </nav>
+
+    <!-- Информация о категории -->
+    <div class="mb-5">
+
+        <div class="d-flex flex-wrap justify-content-between
+                    align-items-center gap-3 mb-3">
+
+            <h1 class="display-5 fw-bold mb-0">
+                {{ category.name }}
+            </h1>
+            {% if user.is_authenticated and user.is_staff %}
+            <a href="{% url 'shop_admin:admin_list_categories' %}"
+               class="btn btn-outline-dark">
+                <i class="bi bi-gear me-2"></i>
+                Управление категориями
+            </a>
+            {% endif %}
+
+        </div>
+
+        <p class="text-muted lead">
+            {{ category.description }}
+        </p>
+
+    </div>
+
+    <!-- Количество товаров -->
+    <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-2 border-bottom pb-3 mb-4">
+
+        <h4 class="mb-0">Товары категории</h4>
+
+        <span class="text-muted">
+            Найдено товаров: {{ category.products.count }}
+        </span>
+
+    </div>
+
+    <!-- Список товаров -->
+    <div class="row g-4">
+
+        {% for product in category.products.all %}
+
+        <!-- Карточка товара -->
+        <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div class="card product-card h-100 shadow-sm">
+
+                <img src="{{ product.photo.url }}"
+                     class="card-img-top product-card-image"
+                     alt="{{ product.name }}">
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title fw-bold">
+                        {{ product.name }}
+                    </h5>
+
+                    <p class="card-text text-muted">
+                        {{ product.description }}
+                    </p>
+
+                    <div class="mt-auto">
+
+                        <h4 class="fw-bold mb-3">
+                            {{ product.price }} ₸
+                        </h4>
+
+                        <a href="{{ product.get_absolute_url }}"
+                           class="btn btn-warning w-100">
+                            Подробнее
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock content %}

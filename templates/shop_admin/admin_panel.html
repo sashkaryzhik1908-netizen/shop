@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}
+Панель управления | K2METAL09
+{% endblock title %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Заголовок -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold mb-2">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Панель управления
+            </h1>
+
+            <p class="text-muted mb-0">
+                Управление интернет-магазином
+            </p>
+        </div>
+
+        <a href="{% url 'catalog:index' %}"
+           class="btn btn-outline-dark">
+            <i class="bi bi-house me-1"></i>
+            На сайт
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Категории -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card admin-card h-100 shadow-sm">
+                <div class="card-body p-4">
+
+                    <div class="admin-icon mb-3">
+                        <i class="bi bi-folder"></i>
+                    </div>
+
+                    <h4 class="fw-bold">Категории</h4>
+
+                    <p class="text-muted">
+                        Управление категориями каталога
+                    </p>
+
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'shop_admin:admin_list_categories' %}" class="btn btn-dark">
+                            <i class="bi bi-list-ul me-1"></i>
+                            Редактор
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Товары -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card admin-card h-100 shadow-sm">
+                <div class="card-body p-4">
+
+                    <div class="admin-icon mb-3">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                    <h4 class="fw-bold">Товары</h4>
+
+                    <p class="text-muted">
+                        Управление ассортиментом
+                    </p>
+
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'shop_admin:admin_list_products' %}" class="btn btn-dark">
+                            <i class="bi bi-list-ul me-1"></i>
+                            Редактор
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Заказы -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card admin-card h-100 shadow-sm">
+                <div class="card-body p-4">
+
+                    <div class="admin-icon mb-3">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+
+                    <h4 class="fw-bold">Заказы</h4>
+
+                    <p class="text-muted">
+                        Управление заказами покупателей
+                    </p>
+
+                    <div class="d-grid gap-2">
+                        <a href="#" class="btn btn-dark">
+                            <i class="bi bi-list-ul me-1"></i>
+                            Все заказы
+                        </a>
+
+                        <a href="#" class="btn btn-outline-warning">
+                            <i class="bi bi-clock me-1"></i>
+                            Новые заказы
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Пользователи -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card admin-card h-100 shadow-sm">
+                <div class="card-body p-4">
+
+                    <div class="admin-icon mb-3">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <h4 class="fw-bold">Пользователи</h4>
+
+                    <p class="text-muted">
+                        Управление пользователями сайта
+                    </p>
+
+                    <div class="d-grid gap-2">
+                        <a href="#" class="btn btn-dark">
+                            <i class="bi bi-list-ul me-1"></i>
+                            Все пользователи
+                        </a>
+
+                        <a href="#" class="btn btn-outline-warning">
+                            <i class="bi bi-person-plus me-1"></i>
+                            Добавить пользователя
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,138 @@
+{% load static %}
+<footer class="bg-dark text-white pt-5 pb-3" id="footer">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- О компании -->
+            <div class="col-md-6 col-lg-3">
+
+                <h4 class="text-warning fw-bold mb-3">
+                    <i><img src="{% static 'images/favicon.ico' %}?v=2" alt="k2metal09" class="me-2"></i>k2metal09
+                </h4>
+
+                <p class="text-white-50">
+                    Производство металлических изделий для дома,
+                    дачи и сада. Готовые изделия и изготовление
+                    по индивидуальным размерам.
+                </p>
+
+            </div>
+
+            <!-- Каталог -->
+            <div class="col-md-6 col-lg-3">
+
+                <h5 class="fw-bold mb-3">Каталог</h5>
+
+                <ul class="list-unstyled">
+                    {% for category in categories %}
+                    <li class="mb-2">
+                        <a href="{{ category.get_absolute_url }}" class="text-white-50 text-decoration-none">
+                            {{ category.name }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+            <!-- Информация -->
+            <div class="col-md-6 col-lg-3">
+
+                <h5 class="fw-bold mb-3">Информация</h5>
+
+                <ul class="list-unstyled">
+
+                    <li class="mb-2">
+                        <a href="{% url 'catalog:index' %}"
+                           class="text-white-50 text-decoration-none">
+                            Главная
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a href="{% url 'about' %}"
+                           class="text-white-50 text-decoration-none">
+                            О компании
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a href="#" class="text-white-50 text-decoration-none">
+                            Доставка и оплата
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a href="#" class="text-white-50 text-decoration-none">
+                            Индивидуальный заказ
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Контакты -->
+            <div class="col-md-6 col-lg-3">
+
+                <h5 class="fw-bold mb-3">Контакты</h5>
+
+                <p class="text-white-50">
+                    <i class="bi bi-geo-alt text-warning me-2"></i>
+                    Казахстан, Караганда
+                </p>
+
+                <p class="text-white-50">
+                    <i class="bi bi-telephone text-warning me-2"></i>
+                    +7 (XXX) XXX-XX-XX
+                </p>
+
+                <p class="text-white-50">
+                    <i class="bi bi-clock text-warning me-2"></i>
+                    Пн–Сб: 09:00–18:00
+                </p>
+
+                <!-- Социальные сети -->
+                <div class="d-flex gap-2">
+
+                    <a href="https://wa.me/+77059649000"
+                       class="btn btn-outline-light"
+                       aria-label="WhatsApp">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/k2metal09?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw=="
+                       class="btn btn-outline-light"
+                       aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#"
+                       class="btn btn-outline-light"
+                       aria-label="Telegram">
+                        <i class="bi bi-telegram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <!-- Авторские права -->
+        <div class="text-center text-white-50">
+
+            <small>
+                © {% now "Y" %} METAL HOUSE.
+                Все права защищены.
+            </small>
+
+        </div>
+
+    </div>
+
+</footer>

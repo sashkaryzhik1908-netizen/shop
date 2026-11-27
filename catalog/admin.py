@@ -13,7 +13,8 @@ class ProductInline(admin.TabularInline):
 
 
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ("name",)
+    list_display = ("name","description")
+    search_fields = ("name",)
     inlines = (ProductInline,)
 
 

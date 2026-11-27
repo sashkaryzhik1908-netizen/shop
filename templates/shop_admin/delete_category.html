@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+Удаление категории
+{% endblock title %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Удаление категории</h1>
+
+    <div class="card border-danger shadow-sm">
+        <div class="card-body p-4">
+
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Вы действительно хотите удалить категорию
+                <strong>«{{ category.name }}»</strong>?
+            </div>
+
+            <p class="text-muted">
+                Это действие невозможно отменить.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i>
+                    Удалить категорию
+                </button>
+
+                <a href="{{ category.get_absolute_url }}"
+                   class="btn btn-secondary">
+                    Отмена
+                </a>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock content %}

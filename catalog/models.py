@@ -1,3 +1,5 @@
+from asyncio.windows_events import NULL
+
 from django.db import models
 from django.urls import reverse
 
@@ -8,12 +10,25 @@ class Category(models.Model):
         verbose_name="Категория товаров",
         help_text="Введите название категории",
     )
+    description = models.TextField(
+        blank=True,
+        default="Описание категории отсутствует",
+        verbose_name="Описание категории",
+        help_text="Введите описание категории",
+    )
+    photo = models.ImageField(
+        upload_to="categories/",
+        blank=True,
+        default= "categories/default_category.jpg",
+        verbose_name="Фото категории",
+        help_text="Загрузите фото категории",
+    )
 
     def __str__(self):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("category_detail", args=[str(self.id)])
+        return reverse("catalog:category_detail", args=[str(self.id)])
 
     class Meta:
         verbose_name = "категория"
@@ -61,7 +76,7 @@ class Product(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("product_detail", args=[str(self.id)])
+        return reverse("catalog:product_detail", args=[str(self.id)])
 
     class Meta:
         verbose_name = "товар"

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+Добавление категории
+{% endblock title %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Добавление категории</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-plus-lg"></i>
+                    Добавить категорию
+                </button>
+
+                <a href="{% url 'catalog:index' %}"
+                   class="btn btn-secondary">
+                    Отмена
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}

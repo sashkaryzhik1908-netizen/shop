@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}
+Добавление категории
+{% endblock title %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="#" class="text-dark">Главная</a>
+            </li>
+
+            <li class="breadcrumb-item">
+                <a href="#" class="text-dark">Каталог</a>
+            </li>
+
+            <li class="breadcrumb-item">
+                <a href="#" class="text-dark">Мангалы</a>
+            </li>
+
+            <li class="breadcrumb-item active">
+                Мангал стандарт
+            </li>
+        </ol>
+    </nav>
+
+    <div class="row g-5 mt-2">
+
+        <!-- Изображение товара -->
+        <div class="col-lg-6">
+            <img src=""
+                 alt="Мангал стандарт"
+                 class="product-detail-image rounded-3 shadow-sm">
+        </div>
+
+        <!-- Информация о товаре -->
+        <div class="col-lg-6">
+
+            <p class="text-muted text-uppercase mb-2">
+                Мангалы
+            </p>
+
+            <h1 class="display-5 fw-bold mb-3">
+                Мангал стандарт
+            </h1>
+
+            <!-- Наличие -->
+            <p class="text-success">
+                <i class="bi bi-check-circle-fill me-1"></i>
+                В наличии
+            </p>
+
+            <!-- Цена -->
+            <h2 class="display-6 fw-bold mb-4">
+                35 000 ₸
+            </h2>
+
+            <hr>
+
+            <!-- Краткое описание -->
+            <p class="lead text-muted mb-4">
+                Прочный металлический мангал
+                собственного производства.
+            </p>
+
+            <!-- Количество -->
+            <div class="mb-4">
+                <label for="quantity" class="form-label fw-semibold">
+                    Количество
+                </label>
+
+                <input type="number"
+                       id="quantity"
+                       name="quantity"
+                       class="form-control product-quantity"
+                       value="1"
+                       min="1">
+            </div>
+
+            <!-- Кнопки -->
+            <div class="d-grid gap-3 mb-4">
+
+                <button type="button" class="btn btn-warning btn-lg">
+                    <i class="bi bi-cart-plus me-2"></i>
+                    В корзину
+                </button>
+
+                <a href="#" class="btn btn-success btn-lg">
+                    <i class="bi bi-whatsapp me-2"></i>
+                    Заказать в WhatsApp
+                </a>
+
+            </div>
+
+            <hr>
+
+            <!-- Преимущества -->
+            <div class="d-flex flex-column gap-3 text-muted">
+
+                <div>
+                    <i class="bi bi-shield-check me-2"></i>
+                    Собственное производство
+                </div>
+
+                <div>
+                    <i class="bi bi-tools me-2"></i>
+                    Возможность изготовления на заказ
+                </div>
+
+                <div>
+                    <i class="bi bi-truck me-2"></i>
+                    Возможность доставки
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Подробное описание -->
+    <section class="mt-5 pt-4 border-top">
+
+        <h3 class="fw-bold mb-4">
+            Описание товара
+        </h3>
+
+        <p class="text-muted">
+            Металлический мангал подходит для приготовления
+            шашлыка на даче и в загородном доме.
+            Изготавливается из прочной стали.
+        </p>
+
+    </section>
+
+    <!-- Характеристики -->
+    <section class="mt-5">
+
+        <h3 class="fw-bold mb-4">
+            Характеристики
+        </h3>
+
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+
+                <tbody>
+                    <tr>
+                        <th class="w-50">Материал</th>
+                        <td>Сталь</td>
+                    </tr>
+
+                    <tr>
+                        <th>Толщина металла</th>
+                        <td>3 мм</td>
+                    </tr>
+
+                    <tr>
+                        <th>Длина</th>
+                        <td>800 мм</td>
+                    </tr>
+
+                    <tr>
+                        <th>Ширина</th>
+                        <td>350 мм</td>
+                    </tr>
+
+                    <tr>
+                        <th>Высота</th>
+                        <td>900 мм</td>
+                    </tr>
+
+                    <tr>
+                        <th>Производитель</th>
+                        <td>K2METAL09</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock content %}

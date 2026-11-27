@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+О нас | k2metal09
+{% endblock title %}
+
+{% block content %}
+
+<!-- Заголовок страницы -->
+<section class="bg-dark text-white py-5">
+    <div class="container text-center py-4">
+
+        <h1 class="display-4 fw-bold">О нашей компании</h1>
+
+        <p class="lead mb-0">
+            Создаём надёжные изделия из металла
+            для вашего дома и сада
+        </p>
+
+    </div>
+</section>
+
+<!-- О компании -->
+<section class="container py-5">
+
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+
+            <img src="{% static 'images/about1.jpg' %}"
+                 class="img-fluid rounded shadow-sm"
+                 alt="Наша мастерская">
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <h2 class="fw-bold mb-4">
+                Кто мы
+            </h2>
+
+            <p class="lead">
+                k2metal09 — мастерская по изготовлению
+                металлических изделий для дома, дачи и сада.
+            </p>
+
+            <p>
+                Мы создаём функциональные и долговечные изделия,
+                сочетая практичность, надёжность и современный дизайн.
+            </p>
+
+            <p>
+                В нашем ассортименте представлены садовые качели,
+                мангалы, печи, беседки, навесы, садовая мебель
+                и другие металлоконструкции.
+            </p>
+
+            <p>
+                Мы предлагаем как готовые изделия, так и изготовление
+                по индивидуальным размерам и пожеланиям заказчика.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Наши преимущества -->
+<section class="bg-light py-5">
+
+    <div class="container">
+
+        <h2 class="text-center fw-bold mb-5">
+            Почему выбирают нас
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">
+                            Собственное производство
+                        </h4>
+
+                        <p class="text-secondary mb-0">
+                            Контролируем процесс изготовления
+                            на каждом этапе.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">
+                            Качество материалов
+                        </h4>
+
+                        <p class="text-secondary mb-0">
+                            Используем прочные материалы
+                            для создания надёжных конструкций.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">
+                            Индивидуальный подход
+                        </h4>
+
+                        <p class="text-secondary mb-0">
+                            Учитываем размеры, дизайн
+                            и пожелания заказчика.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">
+                            Доступные цены
+                        </h4>
+
+                        <p class="text-secondary mb-0">
+                            Предлагаем изделия напрямую
+                            от производителя.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Процесс изготовления -->
+<section class="container py-5">
+
+    <h2 class="text-center fw-bold mb-5">
+        Как мы работаем
+    </h2>
+
+    <div class="row text-center g-4">
+
+        <div class="col-md-3">
+            <div class="display-4 text-warning fw-bold">01</div>
+            <h4>Консультация</h4>
+            <p class="text-secondary">
+                Обсуждаем ваши пожелания и требования.
+            </p>
+        </div>
+
+        <div class="col-md-3">
+            <div class="display-4 text-warning fw-bold">02</div>
+            <h4>Согласование</h4>
+            <p class="text-secondary">
+                Определяем размеры, материалы и стоимость.
+            </p>
+        </div>
+
+        <div class="col-md-3">
+            <div class="display-4 text-warning fw-bold">03</div>
+            <h4>Изготовление</h4>
+            <p class="text-secondary">
+                Производим изделие согласно заказу.
+            </p>
+        </div>
+
+        <div class="col-md-3">
+            <div class="display-4 text-warning fw-bold">04</div>
+            <h4>Получение</h4>
+            <p class="text-secondary">
+                Передаём готовое изделие заказчику.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Индивидуальный заказ -->
+<section class="bg-dark text-white py-5">
+
+    <div class="container text-center py-4">
+
+        <h2 class="display-6 fw-bold mb-3">
+            Есть идея собственного изделия?
+        </h2>
+
+        <p class="lead mb-4">
+            Расскажите нам о своих пожеланиях,
+            и мы поможем воплотить их в металле.
+        </p>
+
+        <a href="#" class="btn btn-warning btn-lg px-5">
+            Связаться с нами
+        </a>
+
+        <a href="{% url 'catalog:index' %}"
+           class="btn btn-outline-light btn-lg px-5">
+            Смотреть каталог
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock content %}
