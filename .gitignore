@@ -1,0 +1,20 @@
+# Виртуальное окружение
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Переменные окружения
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Тестирование и линтеры
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
