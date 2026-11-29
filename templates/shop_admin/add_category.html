@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}
-Добавление категории
+{{ title }}
 {% endblock title %}
 
 {% block content %}
@@ -12,9 +13,7 @@
         <div class="card-body p-4">
             <form method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
-
-                {{ form.as_p }}
-
+                {% include "includes/_form.html" %}
                 <button type="submit" class="btn btn-success">
                     <i class="bi bi-plus-lg"></i>
                     Добавить категорию

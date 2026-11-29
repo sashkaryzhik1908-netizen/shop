@@ -1,7 +1,7 @@
-from asyncio.windows_events import NULL
-
 from django.db import models
 from django.urls import reverse
+
+from .utils import generate_photo_name
 
 
 class Category(models.Model):
@@ -17,9 +17,9 @@ class Category(models.Model):
         help_text="Введите описание категории",
     )
     photo = models.ImageField(
-        upload_to="categories/",
+        upload_to=generate_photo_name,
         blank=True,
-        default= "categories/default_category.jpg",
+        default="default_photo.jpg",
         verbose_name="Фото категории",
         help_text="Загрузите фото категории",
     )
@@ -28,11 +28,12 @@ class Category(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("catalog:category_detail", args=[str(self.id)])
+        return reverse("catalog:category_detail", kwargs={"category_id": self.pk})
 
     class Meta:
         verbose_name = "категория"
         verbose_name_plural = "Категории"
+        ordering = ["name"]
 
 
 class Product(models.Model):
@@ -51,11 +52,16 @@ class Product(models.Model):
         help_text="Введите цену товара",
     )
     photo = models.ImageField(
-        upload_to="products/", verbose_name="Фото", help_text="Загрузите фото товара"
+        upload_to=generate_photo_name,
+        blank=True,
+        default="default_photo.jpg",
+        verbose_name="Фото",
+        help_text="Загрузите фото товара",
     )
     created_time = models.CharField(
         max_length=255,
-        default=None,
+        blank=True,
+        default="",
         verbose_name="Время на изготовление",
         help_text="Введите время на изготовление товара",
     )
@@ -76,8 +82,15 @@ class Product(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("catalog:product_detail", args=[str(self.id)])
+        return reverse("catalog:product_detail", kwargs={"product_id": self.pk})
 
     class Meta:
         verbose_name = "товар"
         verbose_name_plural = "Товары"
+        ordering = ["-is_available", "-price", "name"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(price__gte=0),
+                name="product_price_non_negative",
+            )
+        ]

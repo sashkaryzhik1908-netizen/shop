@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}
-{{ category.name }}
+{{ title }}
 {% endblock title %}
 
 {% block content %}
@@ -17,7 +18,7 @@
             </li>
 
             <li class="breadcrumb-item">
-                <a href="#" class="text-dark">Каталог</a>
+                <a href="{% url 'catalog:index' %}#categories" class="text-dark">Каталог</a>
             </li>
 
             <li class="breadcrumb-item active" aria-current="page">
@@ -36,11 +37,18 @@
                 {{ category.name }}
             </h1>
             {% if user.is_authenticated and user.is_staff %}
+            <div>
+                <a href="{% url 'shop_admin:add_product' %}"
+               class="btn btn-outline-dark">
+                <i class="bi bi-gear me-2"></i>
+                Добавить товар
+            </a>
             <a href="{% url 'shop_admin:admin_list_categories' %}"
                class="btn btn-outline-dark">
                 <i class="bi bi-gear me-2"></i>
                 Управление категориями
             </a>
+            </div>
             {% endif %}
 
         </div>

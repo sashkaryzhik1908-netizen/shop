@@ -1,7 +1,10 @@
 import os.path
 from pathlib import Path
 
+from django.contrib import messages
 from dotenv import load_dotenv
+
+from django.contrib.messages import constants as messages
 
 load_dotenv()
 
@@ -107,4 +110,13 @@ MAILERS = {
     "default": {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
+}
+
+
+MESSAGE_TAGS = {
+    messages.DEBUG: "secondary",
+    messages.INFO: "info",
+    messages.SUCCESS: "success",
+    messages.WARNING: "warning",
+    messages.ERROR: "danger",
 }

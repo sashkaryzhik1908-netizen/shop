@@ -35,29 +35,11 @@
     {% include "includes/_header.html" %}
 
     <!-- Системные уведомления -->
-    {% if messages %}
-        <div class="container mt-3">
+    {% include "includes/_messages.html" %}
 
-            {% for message in messages %}
-
-                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show"
-                     role="alert">
-
-                    {{ message }}
-
-                    <button type="button"
-                            class="btn-close"
-                            data-bs-dismiss="alert"
-                            aria-label="Закрыть">
-                    </button>
-
-                </div>
-
-            {% endfor %}
-
-        </div>
-    {% endif %}
+    {% block extra_content %}{% endblock extra_content %}
     {% get_all_categories as categories %}
+    {% get_all_products as products %}
     <!-- Основное содержимое -->
     <main class="flex-grow-1">
 

@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-Главная | k2metal09
+{{ title }} | k2metal09
 {% endblock title %}
 
 {% block content %}
@@ -127,8 +127,8 @@
 
                 <div class="card h-100 border-0 shadow-sm">
 
-                    {% if product.image %}
-                        <img src="{{ product.image.url }}"
+                    {% if product.photo %}
+                        <img src="{{ product.photo.url }}"
                              class="card-img-top product-image"
                              alt="{{ product.name }}">
                     {% endif %}
@@ -149,7 +149,7 @@
                                 {{ product.price }} ₸
                             </p>
 
-                            <a href="#"
+                            <a href="{{ product.get_absolute_url }}"
                                class="btn btn-dark w-100">
                                 Подробнее
                             </a>

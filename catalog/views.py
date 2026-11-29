@@ -1,35 +1,41 @@
-from pathlib import Path
-from conf import settings
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from catalog.models import Category, Product
+from .services import get_index_images, get_category, get_product
+
+from .constaints import IMAGE_DIR
 
 
 def index(request):
-    image_dir = settings.BASE_DIR / "static" / "images" / "index"
-
-    images = [
-        f"images/index/{file.name}"
-        for file in sorted(image_dir.iterdir())
-        if file.is_file() and file.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
-    ]
-
-    return render(request, "catalog/index.html", {"images": images})
+    images = get_index_images(IMAGE_DIR)
+    context = {"title": "Главная страница", "images": images}
+    return render(request, "catalog/index.html", context)
 
 
 def about(request):
-    return render(request, "catalog/about.html")
+    context = {
+        "title": "О нас",
+    }
+    return render(request, "catalog/about.html", context)
 
 
 def category_detail(request, category_id):
-    category = Category.objects.get(id=category_id)
+    category = get_category(category_id)
+    context = {
+        "title": f"Категория: {category.name}",
+        "category": category,
+    }
     return render(
         request,
         "catalog/category_detail.html",
-        {"category": category},
+        context,
     )
 
 
 def product_detail(request, product_id):
-    product = Product.objects.get(id=product_id)
-    return render(request, "catalog/product_detail.html", {"product": product})
+    product = get_product(product_id)
+    context = {
+        "title": f"Продукт: {product.name}",
+        "product": product,
+    }
+    return render(request, "catalog/product_detail.html", context)

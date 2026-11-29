@@ -1,5 +1,5 @@
 from django.urls import path
-from . views import(
+from .views import (
     admin_panel,
     admin_list_categories,
     admin_list_products,
@@ -8,7 +8,7 @@ from . views import(
     delete_category,
     add_product,
     edit_product,
-    delete_product
+    delete_product,
 )
 
 app_name = "shop_admin"

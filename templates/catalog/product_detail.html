@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}
-Добавление категории
+{{ title }}
 {% endblock title %}
 
 {% block content %}
@@ -11,19 +12,19 @@
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
-                <a href="#" class="text-dark">Главная</a>
+                <a href="{% url "catalog:index" %}" class="text-dark">Главная</a>
             </li>
 
             <li class="breadcrumb-item">
-                <a href="#" class="text-dark">Каталог</a>
+                <a href="{% url 'catalog:index' %}#categories" class="text-dark">Каталог</a>
             </li>
 
             <li class="breadcrumb-item">
-                <a href="#" class="text-dark">Мангалы</a>
+                <a href="{% url "catalog:category_detail" product.category_id %}" class="text-dark">{{ product.category }}</a>
             </li>
 
             <li class="breadcrumb-item active">
-                Мангал стандарт
+                {{ product.name }}
             </li>
         </ol>
     </nav>
@@ -32,54 +33,63 @@
 
         <!-- Изображение товара -->
         <div class="col-lg-6">
-            <img src=""
-                 alt="Мангал стандарт"
+            <img src="{{ product.photo.url }}"
+                 alt="{{ product.name }}"
                  class="product-detail-image rounded-3 shadow-sm">
         </div>
 
         <!-- Информация о товаре -->
         <div class="col-lg-6">
 
-            <p class="text-muted text-uppercase mb-2">
-                Мангалы
+            <p class="text-muted text-uppercase mb-2 fw-bold">
+                <a href="{% url "catalog:category_detail" product.category_id %}" class="text-dark">{{ product.category }}</a>
             </p>
 
             <h1 class="display-5 fw-bold mb-3">
-                Мангал стандарт
+                {{ product.name }}
+                {% if user.is_authenticated and user.is_staff %}
+                <a href="{% url 'shop_admin:delete_product' product.id %}"
+                    class="btn btn-outline-danger">
+                        <i class="bi bi-gear me-1"></i>
+                                Удалить товар
+                </a>
+                <a href="{% url 'shop_admin:admin_list_products' %}"
+                    class="btn btn-outline-dark">
+                        <i class="bi bi-gear me-1"></i>
+                            Управление товарами
+                </a>
+                {% endif %}
             </h1>
 
             <!-- Наличие -->
             <p class="text-success">
                 <i class="bi bi-check-circle-fill me-1"></i>
-                В наличии
+                {{ product.is_available|yesno:"В наличии, Под заказ" }}
             </p>
 
             <!-- Цена -->
             <h2 class="display-6 fw-bold mb-4">
-                35 000 ₸
+                {{ product.price }} ₸
             </h2>
 
             <hr>
 
-            <!-- Краткое описание -->
-            <p class="lead text-muted mb-4">
-                Прочный металлический мангал
-                собственного производства.
-            </p>
-
             <!-- Количество -->
             <div class="mb-4">
                 <label for="quantity" class="form-label fw-semibold">
-                    Количество
-                </label>
-
-                <input type="number"
-                       id="quantity"
-                       name="quantity"
-                       class="form-control product-quantity"
-                       value="1"
-                       min="1">
-            </div>
+                    Время на изготовление: {{ product.created_time }}
+                </label><hr><br>
+                <div class="mb-3">
+                    <label for="quantity" class="form-label fw-bold">
+                        Количество товара:
+                    </label>
+                    <input type="number"
+                           id="quantity"
+                           name="quantity"
+                           class="form-control product-quantity"
+                           value="1"
+                           min="1">
+                </div>
 
             <!-- Кнопки -->
             <div class="d-grid gap-3 mb-4">
@@ -128,9 +138,7 @@
         </h3>
 
         <p class="text-muted">
-            Металлический мангал подходит для приготовления
-            шашлыка на даче и в загородном доме.
-            Изготавливается из прочной стали.
+            {{ product.description }}
         </p>
 
     </section>

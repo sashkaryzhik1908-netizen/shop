@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
 {% block title %}
-Удаление категории
+{{ title }}
 {% endblock title %}
 
 {% block content %}
 <div class="container py-5">
-    <h1 class="mb-4">Удаление категории</h1>
+    <h1 class="mb-4">{{ title }}</h1>
 
     <div class="card border-danger shadow-sm">
         <div class="card-body p-4">
@@ -21,7 +21,16 @@
                 Это действие невозможно отменить.
             </p>
 
-            <form method="POST" enctype="multipart/form-data">
+            {% if category.products.exists %}
+                <div class="alert alert-warning">
+                    В данной категории находится товаров:
+                    <strong>{{ category.products.count }}</strong>.
+                    При удалении категории все связанные товары
+                    также будут удалены.
+                </div>
+            {% endif %}
+
+            <form method="POST">
                 {% csrf_token %}
 
                 <button type="submit" class="btn btn-danger">
